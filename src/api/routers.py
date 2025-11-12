@@ -21,9 +21,10 @@ class ProteinSequence(BaseModel):
 class PredictionResponse(BaseModel):
     sequence: str
     length: int
-    prediction: str
-    confidence: float
+    embedding_shape: list
+    mean_embedding: float
     model_used: str
+    device: str
 
 # Initialize model instance - we'll handle this more carefully
 _model_instance = None
@@ -60,9 +61,10 @@ def predict_structure(protein: ProteinSequence):
         return PredictionResponse(
             sequence=result["sequence"],
             length=result["length"],
-            prediction=result["prediction"],
-            confidence=result["confidence"],
-            model_used=result["model_used"]
+            embedding_shape=result["embedding_shape"],
+            mean_embedding=result["mean_embedding"],
+            model_used=result["model_used"],
+            device=result["device"]
         )
     except HTTPException:
         raise

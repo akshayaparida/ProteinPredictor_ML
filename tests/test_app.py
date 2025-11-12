@@ -27,16 +27,18 @@ def test_health_check(client):
 
 
 def test_predict_endpoint_exists(client):
-    """Test that the predict endpoint exists"""
-    # This will fail until we implement the actual model loading
-    # But we can test that it returns the expected error vs 404
+    """Test that the predict endpoint exists and works with real model"""
     response = client.post(
         "/api/v1/predict",
         json={"sequence": "MKTVRQERLKSIVRILERSKEPVSGAQLAEELSVSRQVIVQDIAYLRSLGYNIVATPRGYVLAGG"}
     )
-    # Should get a 200 response with our placeholder implementation
-    # or possibly a 500 if model loading fails
-    assert response.status_code in [200, 500]  # Accept either while developing
+    # Should get a 200 response with real prediction results
+    assert response.status_code == 200
+    data = response.json()
+    assert "sequence" in data
+    assert "embedding_shape" in data
+    assert "mean_embedding" in data
+    assert data["sequence"] == "MKTVRQERLKSIVRILERSKEPVSGAQLAEELSVSRQVIVQDIAYLRSLGYNIVATPRGYVLAGG"
 
 
 def test_list_models_endpoint(client):
