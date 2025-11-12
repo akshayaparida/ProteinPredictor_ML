@@ -1,30 +1,43 @@
-# ProteinPredictor_ML
+---
+title: ProteinPredictor_ML
+emoji: 🧬
+colorFrom: purple
+colorTo: red
+sdk: docker
+pinned: false
+license: mit
+---
 
-An accessible protein structure prediction tool that runs on modest computational resources and can be deployed on free cloud tiers.
+# 🧬 ProteinPredictor_ML
+
+An accessible protein structure prediction tool using ESM models (Meta AI) that runs efficiently on CPU resources.
 
 ## Overview
 
-This project demonstrates the integration of machine learning with biology to predict protein structures from amino acid sequences using freely available models and tools.
+This project demonstrates the integration of machine learning with biology to predict protein structures from amino acid sequences using state-of-the-art ESM models from Meta AI. The application is optimized to run on modest computational resources, making it accessible to students and researchers without expensive hardware.
 
 ## Features
 
-- Uses ESM (Evolutionary Scale Modeling) protein language models
-- CPU-optimized for deployment on free cloud tiers
+- Uses ESM (Evolutionary Scale Modeling) protein language models from Meta AI
+- CPU-optimized for deployment on resource-constrained environments
+- Real-time protein embedding generation
 - FastAPI-based web service
+- Interactive Gradio interface
 - Docker containerized for easy deployment
-- Accessible to students and researchers without expensive hardware
 
-## Tech Stack
+## How to Use
 
-- Python 3.11+
-- PyTorch with torch.compile for CPU optimization
-- ESM models (Meta AI) - Free for academic and commercial use
-- FastAPI for web API
-- Docker for containerization
-- Biopython for bioinformatics tools
+1. Enter a valid amino acid sequence in the input box
+2. Click "Predict Embeddings" 
+3. View the generated protein embeddings and related information
 
-## Getting Started
+## Technical Details
 
-1. Clone the repository
-2. Install dependencies: `uv sync` or `uv pip install -e .`
-3. Run the application: `python -m src.app`
+- Model: facebook/esm2_t6_8M_UR50D (smallest ESM model, ~7.5M parameters)
+- Embedding Dimension: 320-dimensional protein representations
+- Optimized for: CPU-only inference
+- Architecture: Transformer-based protein language model
+
+## Architecture
+
+This application uses the ESM (Evolutionary Scale Modeling) architecture from Meta AI to generate contextual protein embeddings. The embeddings capture evolutionary and structural information about the protein sequence, which can be used for downstream tasks like structure prediction, function annotation, and similarity analysis.

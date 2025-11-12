@@ -1,0 +1,14 @@
+{
+  "title": "ProteinPredictor_ML - Protein Structure Prediction",
+  "description": "Real-time protein structure prediction using ESM models (Meta AI) running on CPU. Predict protein embeddings from amino acid sequences.",
+  "tags": [
+    "protein-structure",
+    "bioinformatics", 
+    "transformers",
+    "esm",
+    "multi-modal",
+    "api"
+  ],
+  "sdk": "docker",
+  "hardware": "cpu-basic"
+}
