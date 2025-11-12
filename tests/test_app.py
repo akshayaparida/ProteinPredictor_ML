@@ -38,7 +38,12 @@ def test_predict_endpoint_exists(client):
     assert "sequence" in data
     assert "embedding_shape" in data
     assert "mean_embedding" in data
+    assert "model_used" in data
+    assert "device" in data
     assert data["sequence"] == "MKTVRQERLKSIVRILERSKEPVSGAQLAEELSVSRQVIVQDIAYLRSLGYNIVATPRGYVLAGG"
+    # Verify we get real embeddings (3D shape: [batch, seq_len, embedding_dim])
+    assert isinstance(data["embedding_shape"], list)
+    assert len(data["embedding_shape"]) == 3  # [batch, seq, embed_dim]
 
 
 def test_list_models_endpoint(client):

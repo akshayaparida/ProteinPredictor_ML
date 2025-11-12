@@ -59,4 +59,4 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [project.scripts]
-proteinpredictor = "proteinpredictor.cli:main"
+proteinpredictor = "src.cli:main"

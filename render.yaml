@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: proteinpredictor-ml
+    env: docker
+    region: oregon
+    plan: free
+    dockerfilePath: Dockerfile
+    healthCheckPath: /health
+    healthCheckTimeout: 30
+    envVars:
+      - key: DEBUG
+        value: false
+      - key: WORKERS
+        value: 1
+      - key: MODEL_NAME
+        value: facebook/esm2_t6_8M_UR50D
+      - key: MAX_SEQUENCE_LENGTH
+        value: 256

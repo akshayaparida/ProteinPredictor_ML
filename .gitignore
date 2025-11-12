@@ -113,7 +113,14 @@ dmypy.json
 .pyre/
 
 # Model files and data (important for your project)
-models/
+models/*.bin
+models/*.pt
+models/*.pth
+models/*.ckpt
+models/**/*.bin
+models/**/*.pt
+models/**/*.pth
+models/**/*.ckpt
 data/
 notebooks/*.ipynb
 *.pkl
