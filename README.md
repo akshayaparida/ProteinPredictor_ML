@@ -26,5 +26,5 @@ This project demonstrates the integration of machine learning with biology to pr
 ## Getting Started
 
 1. Clone the repository
-2. Install dependencies: `pip install -r requirements.txt`
+2. Install dependencies: `uv sync` or `uv pip install -e .`
 3. Run the application: `python -m src.app`
